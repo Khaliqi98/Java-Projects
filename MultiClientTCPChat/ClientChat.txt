@@ -1,0 +1,44 @@
+# Java Multi-Client TCP Chat System
+
+## 1. Introduction
+The Java Multi-Client TCP Chat System is a client-server application that allows multiple users to communicate over a TCP network. It uses Java Socket Programming and Swing to provide a graphical chat interface.
+
+## 2. Technologies Used
+- Java TCP Socket Programming
+- `ServerSocket` and `Socket`
+- `Runnable` and `ExecutorService`
+- Fixed Thread Pool
+- `ConcurrentHashMap`
+- Java Swing
+- BufferedReader and PrintWriter
+
+## 3. Application Protocol
+The application uses a simple line-based text protocol. Each command is sent as a separate line.
+
+| Command | Description |
+|---|---|
+| JOIN username | Requests to join the chat |
+| MSG message | Sends a chat message |
+| USERS | Requests the online user list |
+| QUIT | Leaves the chat |
+
+The server responds with status messages, user lists, join notifications, and broadcast messages.
+
+## 4. Architecture
+The system follows a client-server architecture. The server listens for incoming connections on port 5000 using `ServerSocket`. Each accepted connection is assigned to a `ClientHandler`, which runs in a fixed thread pool containing ten worker threads.
+
+The server maintains connected clients in a `ConcurrentHashMap`, using usernames as unique keys. This allows multiple clients to communicate concurrently.
+
+## 5. Concurrency and Thread Safety
+A fixed thread pool manages client tasks without creating an unlimited number of threads. `ConcurrentHashMap` provides thread-safe client registration and removal.
+
+The `putIfAbsent()` operation ensures that two clients cannot register the same username simultaneously. Synchronized message sending prevents concurrent writes from interfering with each other.
+
+## 6. Broadcasting and Disconnection
+When a client sends a message, the server broadcasts it to all connected clients. When a client sends `QUIT` or disconnects unexpectedly, the server removes that client and broadcasts a leave notification.
+
+## 7. Graphical User Interface
+The Swing client provides fields for server address, port, and username, together with Connect, Disconnect, Users, and Send buttons. A separate reader thread receives server messages, while `SwingUtilities.invokeLater()` updates the graphical interface safely.
+
+## 8. Conclusion
+This project demonstrates practical TCP communication, concurrent client management, thread pools, thread-safe collections, message broadcasting, and Java Swing integration. It provides a foundation for developing real-time network applications.

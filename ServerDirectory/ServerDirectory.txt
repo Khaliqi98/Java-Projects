@@ -1,0 +1,30 @@
+# ServerDirectory – Java Console Application
+
+**Project Description**
+
+ServerDirectory is a Java console-based application designed to manage and search server information. Each server contains four attributes: name, host, port, and protocol.
+
+**Main Features**
+- Store server information using an ArrayList.
+- Store at least five Server objects.
+- Display all available servers.
+- Search servers by protocol.
+- Retrieve a server by name using HashMap.
+- Validate server information.
+
+**Object-Oriented Programming Concepts**
+
+1. **Class and Object:** The Server class defines the structure of server objects.
+2. **Encapsulation:** Private attributes protect the internal data of the Server class.
+3. **Constructor:** Initializes server objects with their required information.
+4. **Getters:** Provide controlled access to private attributes.
+5. **Validation:** Ensures that server information, including port numbers and protocols, is valid.
+
+**Data Structures**
+
+- ArrayList is used to store and manage multiple server objects.
+- HashMap is used to retrieve servers efficiently using their names.
+
+**Conclusion**
+
+This project demonstrates the practical application of Java OOP concepts and collection frameworks in a simple server management system.

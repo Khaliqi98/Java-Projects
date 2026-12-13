@@ -1,0 +1,23 @@
+
+# Java compiled files
+*.class
+
+# NetBeans private settings
+nbproject/private/
+
+# Build output
+build/
+dist/
+target/
+
+# Logs
+*.log
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Operating system files
+Thumbs.db
+.DS_Store

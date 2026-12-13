@@ -1,0 +1,29 @@
+# Relationship Between Network Diagnostic Commands and OSI Layers
+
+Network diagnostic commands help us understand how computers communicate over a network. Commands such as `ipconfig`, `nslookup`, and `tracert` provide information about different aspects of network communication and can be connected to the OSI model.
+
+**1. ipconfig – Network Configuration**
+
+The `ipconfig /all` command displays the network configuration of a computer, including its IP address, subnet mask, default gateway, DNS server, and MAC address.
+
+This information is related mainly to the Network Layer (Layer 3), which handles logical IP addressing, and the Data Link Layer (Layer 2), which uses MAC addresses for local network communication.
+
+**2. nslookup – DNS Resolution**
+
+The `nslookup` command is used to find the IP address associated with a domain name. For example, when we execute `nslookup google.com`, the DNS server provides the corresponding IP address.
+
+DNS operates at the Application Layer (Layer 7), while its queries are transported using UDP or TCP at the Transport Layer (Layer 4). The IP addresses used to reach DNS servers belong to the Network Layer (Layer 3).
+
+**3. tracert – Network Routing**
+
+The `tracert` command identifies the routers that packets pass through when traveling from a source computer to a destination. It uses ICMP messages and the IP Time To Live (TTL) mechanism to discover intermediate network devices.
+
+This command is mainly related to the Network Layer (Layer 3), because IP routing determines how packets travel between networks.
+
+**4. ip addr – Interface Configuration**
+
+On Linux systems, the `ip addr` command displays network interfaces and their IP addresses. It provides information related to Layer 2 and Layer 3 of the OSI model.
+
+**Conclusion**
+
+These commands demonstrate how different OSI layers work together. The Data Link Layer handles local network addressing, the Network Layer manages IP addressing and routing, the Transport Layer supports communication using TCP and UDP, and the Application Layer provides services such as DNS. Understanding these relationships helps network administrators troubleshoot connectivity problems and understand how data travels across networks.

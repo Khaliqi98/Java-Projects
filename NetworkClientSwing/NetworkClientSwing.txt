@@ -1,0 +1,37 @@
+# Java Swing-Based Network Client
+
+**Project Description**
+
+The Network Client is a graphical desktop application developed using Java Swing. It provides an interface for entering server connection information, selecting a network protocol, sending simulated messages, and monitoring connection activities.
+
+**Main Components**
+
+- JFrame: Creates the main application window.
+- JTextField: Accepts the hostname, port number, and messages.
+- JComboBox: Allows users to select TCP or UDP.
+- JButton: Provides Connect, Disconnect, Send, and Clear actions.
+- JTextArea: Displays connection activities and messages.
+- JScrollPane: Makes the message area scrollable.
+- JLabel: Displays the current connection status.
+
+**Layout Design**
+
+The application uses three layout managers:
+
+1. BorderLayout organizes the main window into North, Center, and South sections.
+2. GridBagLayout arranges the connection settings.
+3. FlowLayout places action buttons horizontally.
+
+**Event Handling**
+
+ActionListeners handle button clicks and user interactions. The application simulates three connection states: Disconnected, Connected, and Disconnected again.
+
+**Input Validation**
+
+The application validates the hostname and port number. The port must be an integer between 1 and 65535. Empty messages and sending messages while disconnected are also prevented.
+
+**Conclusion**
+
+This project demonstrates Java Swing GUI development, event-driven programming, input validation, and the use of layout managers to create a structured desktop application.
+
+Note: The connection process and message sending are simulated; no actual network socket communication is performed.

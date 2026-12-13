@@ -1,0 +1,11 @@
+
+
+Project Title: Java TCP File Transfer Application
+
+This project implements a client-server file transfer application using Java TCP sockets. The client sends the filename, file size, and file contents to the server through a TCP connection.
+
+The application uses DataInputStream and DataOutputStream to exchange structured information, while BufferedInputStream and BufferedOutputStream handle file data efficiently.
+
+A fixed-size buffer is used to transfer data in small chunks instead of loading the entire file into memory. The application also displays transfer progress, validates filenames and file sizes, handles connection errors and unexpected EOF, and removes incomplete temporary files.
+
+The server stores successfully received files in a dedicated directory using unique filenames to prevent accidental overwriting.
