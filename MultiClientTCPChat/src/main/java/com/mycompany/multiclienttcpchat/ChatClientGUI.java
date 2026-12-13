@@ -37,7 +37,7 @@ public class ChatClientGUI extends JFrame {
 
         setLayout(new BorderLayout(10, 10));
 
-        // Top connection panel
+        
         JPanel connectionPanel = new JPanel(new GridLayout(2, 4, 5, 5));
 
         hostField = new JTextField("localhost");
@@ -57,14 +57,14 @@ public class ChatClientGUI extends JFrame {
         connectionPanel.add(connectButton);
         connectionPanel.add(disconnectButton);
 
-        // Chat area
+        
         chatArea = new JTextArea();
         chatArea.setEditable(false);
         chatArea.setLineWrap(true);
 
         JScrollPane chatScroll = new JScrollPane(chatArea);
 
-        // Online users area
+        
         usersArea = new JTextArea();
         usersArea.setEditable(false);
 
@@ -75,7 +75,7 @@ public class ChatClientGUI extends JFrame {
         centerPanel.add(chatScroll, BorderLayout.CENTER);
         centerPanel.add(usersScroll, BorderLayout.EAST);
 
-        // Bottom message panel
+        
         JPanel messagePanel = new JPanel(new BorderLayout(5, 5));
 
         messageField = new JTextField();
