@@ -56,7 +56,7 @@ This repository contains my Java programming homework projects developed using A
 
 
 
-Your Name
+Naqibullah Khaliqi
 
 
 
@@ -64,7 +64,7 @@ Your Name
 
 
 
-These projects are developed for academic and educational purposes.
+These projects are developed for Network Programming Subject Assignments.
 
 
 
