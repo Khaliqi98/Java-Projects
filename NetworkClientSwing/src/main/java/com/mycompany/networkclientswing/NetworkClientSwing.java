@@ -9,27 +9,27 @@ import java.time.format.DateTimeFormatter;
 
 public class NetworkClientSwing extends JFrame {
 
-    // Connection components
+    
     private JTextField hostField;
     private JTextField portField;
     private JComboBox<String> protocolBox;
 
-    // Message components
+    
     private JTextField messageField;
     private JTextArea logArea;
 
-    // Buttons
+    
     private JButton connectButton;
     private JButton disconnectButton;
     private JButton sendButton;
     private JButton clearButton;
 
-    // Connection status
+    
     private JLabel statusLabel;
 
     private boolean connected = false;
 
-    // Constructor
+    
     public NetworkClientSwing() {
 
         setTitle("Java Network Client");
@@ -41,13 +41,13 @@ public class NetworkClientSwing extends JFrame {
         updateConnectionStatus();
     }
 
-    // Create GUI
+    
     private void createInterface() {
 
         JPanel mainPanel = new JPanel(new BorderLayout(12, 12));
         mainPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
-        // Header
+    
         JLabel titleLabel = new JLabel("NETWORK CLIENT");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 23));
 
@@ -59,7 +59,7 @@ public class NetworkClientSwing extends JFrame {
         headerPanel.add(titleLabel, BorderLayout.WEST);
         headerPanel.add(statusLabel, BorderLayout.EAST);
 
-        // Connection Panel
+        
         JPanel connectionPanel =
                 new JPanel(new GridBagLayout());
 
@@ -81,7 +81,7 @@ public class NetworkClientSwing extends JFrame {
                 new String[]{"TCP", "UDP"}
         );
 
-        // Host
+        
         gbc.gridx = 0;
         gbc.gridy = 0;
         connectionPanel.add(new JLabel("Host:"), gbc);
@@ -90,7 +90,7 @@ public class NetworkClientSwing extends JFrame {
         gbc.weightx = 1;
         connectionPanel.add(hostField, gbc);
 
-        // Port
+        
         gbc.gridx = 2;
         gbc.weightx = 0;
         connectionPanel.add(new JLabel("Port:"), gbc);
@@ -98,7 +98,7 @@ public class NetworkClientSwing extends JFrame {
         gbc.gridx = 3;
         connectionPanel.add(portField, gbc);
 
-        // Protocol
+        
         gbc.gridx = 0;
         gbc.gridy = 1;
         connectionPanel.add(new JLabel("Protocol:"), gbc);
@@ -106,7 +106,7 @@ public class NetworkClientSwing extends JFrame {
         gbc.gridx = 1;
         connectionPanel.add(protocolBox, gbc);
 
-        // Buttons
+        
         connectButton = new JButton("Connect");
         disconnectButton = new JButton("Disconnect");
         sendButton = new JButton("Send");
@@ -121,7 +121,7 @@ public class NetworkClientSwing extends JFrame {
         buttonPanel.add(sendButton);
         buttonPanel.add(clearButton);
 
-        // Message input
+        
         messageField = new JTextField();
         messageField.setToolTipText("Type your message here");
 
@@ -132,7 +132,7 @@ public class NetworkClientSwing extends JFrame {
 
         messagePanel.add(messageField, BorderLayout.CENTER);
 
-        // Log Area
+        
         logArea = new JTextArea();
         logArea.setEditable(false);
         logArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
@@ -143,26 +143,25 @@ public class NetworkClientSwing extends JFrame {
                 BorderFactory.createTitledBorder("Message / Activity Log")
         );
 
-        // Center Panel
+        
         JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
 
         centerPanel.add(connectionPanel, BorderLayout.NORTH);
         centerPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // Bottom Panel
+        
         JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
 
         bottomPanel.add(messagePanel, BorderLayout.CENTER);
         bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        // Main Layout
+        
         mainPanel.add(headerPanel, BorderLayout.NORTH);
         mainPanel.add(centerPanel, BorderLayout.CENTER);
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         add(mainPanel);
 
-        // Event Listeners
         connectButton.addActionListener(e -> connect());
 
         disconnectButton.addActionListener(e -> disconnect());
@@ -174,7 +173,7 @@ public class NetworkClientSwing extends JFrame {
         messageField.addActionListener(e -> sendMessage());
     }
 
-    // Validate host and port
+    
     private boolean validateInput() {
 
         String host = hostField.getText().trim();
@@ -185,7 +184,7 @@ public class NetworkClientSwing extends JFrame {
             return false;
         }
 
-        // Basic hostname / IPv4 / IPv6 syntax check
+        
         if (!host.matches("[a-zA-Z0-9.-]+")
                 && !host.matches("[0-9a-fA-F:]+")) {
 
@@ -217,7 +216,7 @@ public class NetworkClientSwing extends JFrame {
         return true;
     }
 
-    // Connect
+    
     private void connect() {
 
         if (connected) {
@@ -242,7 +241,7 @@ public class NetworkClientSwing extends JFrame {
         updateConnectionStatus();
     }
 
-    // Disconnect
+
     private void disconnect() {
 
         if (!connected) {
@@ -257,7 +256,7 @@ public class NetworkClientSwing extends JFrame {
         updateConnectionStatus();
     }
 
-    // Send Message
+    
     private void sendMessage() {
 
         if (!connected) {
@@ -279,7 +278,7 @@ public class NetworkClientSwing extends JFrame {
         messageField.setText("");
     }
 
-    // Clear Log
+    
     private void clearLog() {
 
         logArea.setText("");
@@ -287,7 +286,7 @@ public class NetworkClientSwing extends JFrame {
         addLog("Log cleared.");
     }
 
-    // Update connection status
+    
     private void updateConnectionStatus() {
 
         if (connected) {
@@ -318,7 +317,7 @@ public class NetworkClientSwing extends JFrame {
         }
     }
 
-    // Add message to log
+
     private void addLog(String message) {
 
         String time = LocalTime.now().format(
@@ -332,7 +331,7 @@ public class NetworkClientSwing extends JFrame {
         );
     }
 
-    // Show error message
+    
     private void showError(String message) {
 
         JOptionPane.showMessageDialog(
@@ -343,7 +342,7 @@ public class NetworkClientSwing extends JFrame {
         );
     }
 
-    // Main method
+    
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
