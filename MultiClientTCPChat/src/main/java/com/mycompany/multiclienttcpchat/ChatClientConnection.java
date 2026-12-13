@@ -35,7 +35,7 @@ public class ChatClientConnection {
 
         connected = true;
 
-        // Request to join the chat
+    
         sendCommand("JOIN " + username);
 
         Thread readerThread = new Thread(() -> {
