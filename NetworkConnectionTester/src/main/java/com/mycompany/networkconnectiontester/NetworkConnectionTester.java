@@ -13,7 +13,7 @@ import java.util.Scanner;
 
 public class NetworkConnectionTester {
 
-    // Validate hostname or IP address
+    
     public static boolean isValidHost(String host) {
 
         if (host == null || host.isEmpty() || host.length() > 253) {
@@ -24,12 +24,12 @@ public class NetworkConnectionTester {
             return false;
         }
 
-        // Allow IPv6 literals
+        
         if (host.matches("[0-9a-fA-F:]+")) {
             return true;
         }
 
-        // Validate domain name or IPv4-like hostname syntax
+        
         if (!host.matches("[a-zA-Z0-9.-]+")) {
             return false;
         }
@@ -52,17 +52,17 @@ public class NetworkConnectionTester {
         return true;
     }
 
-    // Validate port number
+    
     public static boolean isValidPort(int port) {
         return port >= 1 && port <= 65535;
     }
 
-    // Validate timeout
+    
     public static boolean isValidTimeout(int timeout) {
         return timeout >= 1 && timeout <= 60000;
     }
 
-    // Test TCP connection
+    
     public static void testConnection(
             String hostname,
             int port,
@@ -79,7 +79,7 @@ public class NetworkConnectionTester {
 
         try {
 
-            // Resolve hostname
+            
             System.out.println("\n[1] Resolving hostname...");
 
             InetAddress[] addresses =
@@ -89,7 +89,7 @@ public class NetworkConnectionTester {
 
             boolean connected = false;
 
-            // Display all resolved IP addresses
+            
             for (InetAddress address : addresses) {
 
                 String ip = address.getHostAddress();
@@ -102,7 +102,7 @@ public class NetworkConnectionTester {
 
                 System.out.println("\n[2] Testing TCP connection to " + ip);
 
-                // Try-with-resources automatically closes Socket
+                
                 try (Socket socket = new Socket()) {
 
                     socket.connect(
@@ -162,8 +162,7 @@ public class NetworkConnectionTester {
         }
     }
 
-    // Developer diagnostic information
-    public static void printDiagnostics(Exception e) {
+        public static void printDiagnostics(Exception e) {
 
         System.err.println("\n[DEVELOPER DIAGNOSTICS]");
         System.err.println("Exception: " + e.getClass().getName());
@@ -176,7 +175,7 @@ public class NetworkConnectionTester {
         System.err.println("[END DIAGNOSTICS]\n");
     }
 
-    // Main method
+    
     public static void main(String[] args) {
 
         try (Scanner input = new Scanner(System.in)) {
@@ -185,7 +184,7 @@ public class NetworkConnectionTester {
             System.out.println("     JAVA NETWORK CONNECTION TESTER");
             System.out.println("====================================");
 
-            // Get hostname
+            
             System.out.print("Enter Hostname: ");
 
             String hostname = input.nextLine().trim();
@@ -195,7 +194,7 @@ public class NetworkConnectionTester {
                 return;
             }
 
-            // Get port
+            
             System.out.print("Enter Port: ");
 
             String portText = input.nextLine().trim();
@@ -220,7 +219,7 @@ public class NetworkConnectionTester {
                 return;
             }
 
-            // Get timeout
+            
             System.out.print("Enter Timeout (ms, 1-60000): ");
 
             String timeoutText = input.nextLine().trim();
@@ -245,8 +244,7 @@ public class NetworkConnectionTester {
                 return;
             }
 
-            // Start network test
-            testConnection(hostname, port, timeout);
+                testConnection(hostname, port, timeout);
         }
     }
 }
