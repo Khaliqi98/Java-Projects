@@ -15,14 +15,14 @@ public class MultiClientTaskSimulator {
         final int TOTAL_CLIENTS = 20;
         final int THREAD_POOL_SIZE = 5;
 
-        // Thread-safe collection for active clients
+        
         Set<Integer> activeClients =
                 ConcurrentHashMap.newKeySet();
 
-        // Thread-safe counter
+        
         AtomicInteger completedClients = new AtomicInteger(0);
 
-        // Create a fixed thread pool
+        
         ExecutorService executor =
                 Executors.newFixedThreadPool(THREAD_POOL_SIZE);
 
@@ -33,7 +33,7 @@ public class MultiClientTaskSimulator {
         System.out.println("Thread Pool Size: " + THREAD_POOL_SIZE);
         System.out.println("--------------------------------------");
 
-        // Submit 20 client tasks
+        
         for (int i = 1; i <= TOTAL_CLIENTS; i++) {
 
             ClientTask task = new ClientTask(
@@ -45,12 +45,12 @@ public class MultiClientTaskSimulator {
             executor.submit(task);
         }
 
-        // No more tasks will be submitted
+        
         executor.shutdown();
 
         try {
 
-            // Wait for submitted tasks to finish
+            
             boolean finished = executor.awaitTermination(
                     2, TimeUnit.MINUTES
             );
@@ -63,7 +63,7 @@ public class MultiClientTaskSimulator {
 
                 executor.shutdownNow();
 
-                // Wait briefly for interrupted tasks to stop
+                
                 if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
                     System.out.println("Some tasks did not terminate.");
                 }
@@ -78,7 +78,7 @@ public class MultiClientTaskSimulator {
             Thread.currentThread().interrupt();
         }
 
-        // Final report
+        
         System.out.println();
         System.out.println("======================================");
         System.out.println(" FINAL SIMULATION REPORT");
