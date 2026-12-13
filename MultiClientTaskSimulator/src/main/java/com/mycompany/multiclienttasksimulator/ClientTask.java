@@ -25,7 +25,7 @@ public class ClientTask implements Runnable {
 
         String workerName = Thread.currentThread().getName();
 
-        // Register this client as active
+        
         activeClients.add(clientId);
 
         System.out.println(
@@ -33,7 +33,7 @@ public class ClientTask implements Runnable {
         );
 
         try {
-            // Simulate client work
+            
             int processingTime = 1000 + (clientId % 5) * 500;
 
             Thread.sleep(processingTime);
@@ -42,7 +42,7 @@ public class ClientTask implements Runnable {
                     workerName + " | Client " + clientId + " | PROCESSING COMPLETED"
             );
 
-            // Thread-safe increment
+            
             int totalCompleted = completedClients.incrementAndGet();
 
             System.out.println(
@@ -60,7 +60,7 @@ public class ClientTask implements Runnable {
 
         } finally {
 
-            // Always remove client from active collection
+            
             activeClients.remove(clientId);
         }
     }
