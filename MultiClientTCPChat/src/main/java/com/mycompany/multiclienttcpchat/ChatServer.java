@@ -15,11 +15,11 @@ public class ChatServer {
     private static final int PORT = 5000;
     private static final int THREAD_POOL_SIZE = 10;
 
-    // Stores only clients that have successfully joined
+    
     private final ConcurrentHashMap<String, ClientHandler> clients =
             new ConcurrentHashMap<>();
 
-    // Tracks all accepted connections, including clients not yet logged in
+    
     private final Set<ClientHandler> allHandlers =
             ConcurrentHashMap.newKeySet();
 
