@@ -27,7 +27,7 @@ public class NetworkInformation {
 
         try {
 
-            // Retrieve all IP addresses
+            
             InetAddress[] addresses =
                     InetAddress.getAllByName(hostname);
 
